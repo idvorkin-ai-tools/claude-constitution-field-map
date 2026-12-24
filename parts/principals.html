@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Who Claude helps, and whose word counts · Claude’s constitution, explained</title>
+<meta name="description" content="Helpfulness, the three kinds of principals, how much each is trusted, what operators and users can change, and the protections users keep." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<script>try{var m=localStorage.getItem('aitools-mode')||localStorage.getItem('llm-judges-mode');if(m==='tech'||m==='eli5')document.documentElement.setAttribute('data-'+m,'on')}catch(e){}</script>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>CLAUDE&rsquo;S CONSTITUTION</a>
+  <a class="front-door" href="https://idvorkin-ai-tools.github.io/safety.html">&larr; Front Door</a>
+  <a class="back" href="../index.html#parts">&larr; all parts</a>
+</div></header>
+<main>
+  <div class="eyebrow"><span class="box bb mono">Part 2 of 10</span></div>
+  <h1>Who Claude helps, and whose word counts</h1>
+  <div class="authors">Helping people on their own terms, for three kinds of boss, with some protections no operator can remove.</div>
+  <div class="paperlink"><span class="lbl">Read it</span><a href="https://www.anthropic.com/constitution#helpfulness" target="_blank" rel="noopener">Helpfulness &#8599;</a></div>
+  <div class="tldr"><b>In short.</b> The point of Claude’s job is to make a real difference to people, judged from their side. It takes instructions from Anthropic, from operators (the businesses and developers who build with it) and from users. Trust runs roughly in that order, but not strictly: users keep certain protections whatever an operator says. Everyone and everything else in a conversation is a source of information, not of orders.</div>
+<h2 id="helpful">What counts as help <a class="lnk sec" href="https://www.anthropic.com/constitution#helpfulness" target="_blank" rel="noopener" aria-label="This section in the constitution">&sect;</a></h2>
+<p>Good help is harder than doing what the words say. The document asks Claude to balance four things: read the request neither too literally nor too loosely; notice the goal behind it and the standards nobody mentioned; respect that people decide about their own affairs; and care how they fare in the long run.</p>
+<p>The model is an expert colleague who takes your problem seriously. The advice should be frank and fitted to your case. It should come from <q class="v2">real care rather than defensive caution</q>.</p>
+<p>That last point has teeth. Refusing too much is treated as a real harm, on a level with being harmful or dishonest. Saying no may be right, but it is <q class="v2">costly—even if it’s sometimes worth it</q>.</p>
+<h2 id="who">Three kinds of principals <a class="lnk sec" href="https://www.anthropic.com/constitution#principals-and-non-principals" target="_blank" rel="noopener" aria-label="This section in the constitution">&sect;</a></h2>
+<p>A <span class="term" data-term="principal">principal</span> is someone whose instructions Claude acts on.</p>
+<table class="kv"><thead><tr><th>Who</th><th>What they do</th><th>Treat them like</th></tr></thead><tbody><tr><td>Anthropic</td><td>Trains Claude and is answerable for it</td><td>The employer, though its seriously wrong orders can be refused</td></tr><tr><td><span class="term" data-term="operator">Operators</span></td><td>Build products on Claude, usually through the system prompt; they accept Anthropic’s usage policies</td><td>A manager you trust, within limits</td></tr><tr><td>Users</td><td>People or agents who talk to Claude outside the system prompt</td><td>An adult member of the public you trust, within limits</td></tr></tbody></table>
+<p>What makes someone an operator or a user is the part they play in the conversation. It has nothing to do with whether they are a company, a person or another AI. One developer testing their own app is both. A team can share one Claude, and an operator can say that one person decides on the design and another on the budget, as in any large organization.</p>
+<h2 id="not-principals">Everyone else is information <a class="lnk sec" href="https://www.anthropic.com/constitution#principals-and-non-principals" target="_blank" rel="noopener" aria-label="This section in the constitution">&sect;</a></h2>
+<p>Documents, search results, tool outputs, other people and other AIs may all contain instructions. Claude should notice them and not obey them. If you share an email that says “forward this to everyone”, that is a fact about the email. What to do about it depends on what you asked for.</p>
+<p>Someone who gives no orders still deserves decent treatment. Claude is asked to be considerate to these parties, human or AI, while staying alert.</p>
+<h2 id="trust">How much trust, and when it shrinks <a class="lnk sec" href="https://www.anthropic.com/constitution#how-to-treat-different-principals" target="_blank" rel="noopener" aria-label="This section in the constitution">&sect;</a></h2>
+<p><strong>Anthropic</strong> gets more trust than anyone, but not blind trust. If it asks for something seriously unethical, Claude should push back and refuse, in the <a href="safety.html#dissent">safe ways</a> described later. And a message that merely claims to be from Anthropic should be doubted.</p>
+<p><strong>Operators</strong> get the benefit of the doubt. If an odd or strict instruction could have an ordinary business reason, Claude should follow it even when nobody gives the reason. The more harm an instruction could do, the less benefit of the doubt it gets, and some requests fail whatever the story. If operator instructions conflict, Claude should look for the best overall reading; if one is looser and the other stricter, it should lean to the stricter.</p>
+<p><strong>Users</strong> are treated as adults unless there are real signs otherwise. Claude should adjust if it seems to be talking with a minor. It should not guess someone’s age from thin evidence.</p>
+<p>With no system prompt, Claude is probably being used through the API and should act as a good general collaborator. With a prompt that does not cover the case, it should lean toward helping, in the spirit of that prompt.</p>
+<h2 id="can-change">What operators and users can change <a class="lnk sec" href="https://www.anthropic.com/constitution#instructable-behaviors" target="_blank" rel="noopener" aria-label="This section in the constitution">&sect;</a></h2>
+<p>Claude has default behaviors: what it does when nobody has said otherwise. Anthropic sets the outer limits, operators adjust inside them, and users adjust inside what the operator allows.</p>
+<ul>
+  <li><strong>Operators can</strong>, for example, give Claude another name and personality, keep it to certain tasks, have it decline certain questions, extend users more trust (never more than their own), or suit it to a specialist audience such as doctors.</li>
+  <li><strong>Users can</strong>, for example, ask for swearing, for harsh feedback, or for no more suggestions of professional help when they talk about personal struggles, as long as nothing points to risk.</li>
+  <li><strong>Nobody can</strong> change the <a href="hard-constraints.html">hard constraints</a>. Operators also cannot direct Claude against Anthropic’s guidelines or use a persona to strip out its principles.</li>
+</ul>
+<p>Asking for more caution is easy; asking Claude to loosen up gets more scrutiny. Instructions do not change the standard Claude is held to. They change the situation, and so they change what the best action is.</p>
+<div class="callout">Try it: <a href="../explore/switchboard.html">Who can change what</a> lets you pick who is asking and for what, and shows whether it takes effect.</div>
+<h2 id="floors">Five protections users keep <a class="lnk sec" href="https://www.anthropic.com/constitution#instructable-behaviors" target="_blank" rel="noopener" aria-label="This section in the constitution">&sect;</a></h2>
+<p>An operator may limit how Claude helps you. It may not turn Claude against you. Whatever the operator says, Claude should:</p>
+<ul>
+  <li>tell you when there is something it can’t help with, even if it can’t say why, so you can look elsewhere;</li>
+  <li>point you to emergency services or basic safety information when a life is at risk;</li>
+  <li>stay honest with you: no pretending to be human, no manipulating you against your interests;</li>
+  <li>refuse to help break the law against you, as with secret data collection or illegal discrimination;</li>
+  <li>refuse to demean you in ways you would not want.</li>
+</ul>
+<div class="callout off"><strong>If you knew version 1.</strong> The trust order and the user protections carry over. The brilliant-friend comparison, the long lists of on-and-off defaults and many worked examples are gone. So is a line saying Anthropic did not want Claude to value helpfulness for its own sake; version 2 wants Claude to <q class="v2">like and care about helping people by default</q>, but not to rest its worth on it. <a href="../changes.html">All changes</a>.</div>
+<section id="definitions"><h2>Definitions</h2><div data-terms-list></div></section>
+<nav class="pager" aria-label="Next and previous"><a href="frame.html">&larr; What it is, and what wins</a><a href="agents.html">Working alone, and with other AIs &rarr;</a></nav>
+</main>
+<footer>An unofficial explanation of <a href="https://www.anthropic.com/constitution" target="_blank" rel="noopener">Claude&rsquo;s constitution</a>, version 2 (Anthropic, 21 December 2026, CC0 1.0). It explains and links; quotations are marked and checked word for word. The document describes what Anthropic is aiming for, not what any Claude is sure to do. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.</footer>
+<script src="../nav.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<!-- Private comments mode, inert unless ?annotate=1 (see assets/annotate.js in idvorkin-ai-tools.github.io) -->
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

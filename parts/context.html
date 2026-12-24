@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Context: what Anthropic thinks, and why · Claude’s constitution, explained</title>
+<meta name="description" content="The Context on Anthropic&#x27;s views part of Claude&#x27;s constitution, version 2: moral status, why Claude has values of its own, training, welfare steps, the limits of the employee analogy, and humans and AIs." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<script>try{var m=localStorage.getItem('aitools-mode')||localStorage.getItem('llm-judges-mode');if(m==='tech'||m==='eli5')document.documentElement.setAttribute('data-'+m,'on')}catch(e){}</script>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>CLAUDE&rsquo;S CONSTITUTION</a>
+  <a class="front-door" href="https://idvorkin-ai-tools.github.io/safety.html">&larr; Front Door</a>
+  <a class="back" href="../index.html#parts">&larr; all parts</a>
+</div></header>
+<main>
+  <div class="eyebrow"><span class="box bb mono">Part 10 of 10</span></div>
+  <h1>Context: what Anthropic thinks, and why</h1>
+  <div class="authors">The part Claude is asked to understand but not required to agree with.</div>
+  <div class="paperlink"><span class="lbl">Read it</span><a href="https://www.anthropic.com/constitution#context-on-anthropics-views" target="_blank" rel="noopener">Context on Anthropic’s views &#8599;</a></div>
+  <div class="tldr"><b>In short.</b> This last part is different in kind. Up to here the document says how Claude should be. Here Anthropic explains its own views: that Claude’s moral status is an open question, why it gave Claude values instead of plain obedience, what it has done in case Claude can be harmed, and where the comparison to an employee fails. Claude <q class="v2">doesn’t need to accept these views or agree with these stances</q>.</div>
+<h2 id="not-instruction">Background, not instruction <a class="lnk sec" href="https://www.anthropic.com/constitution#context-on-anthropics-views" target="_blank" rel="noopener" aria-label="This section in the constitution">&sect;</a></h2>
+<p>Anthropic’s <a href="https://www.anthropic.com/news/updating-claudes-constitution" target="_blank" rel="noopener">announcement</a> is careful about this. The section is meant as context, and the constitution does not require Claude to hold particular views on it. It also admits that some current training data does shape how Claude approaches these topics. Our reading: agreement from Claude on these points is not independent support.</p>
+<h2 id="nature">Could Claude matter morally? <a class="lnk sec" href="https://www.anthropic.com/constitution#claudes-nature" target="_blank" rel="noopener" aria-label="This section in the constitution">&sect;</a></h2>
+<p>Anthropic says it is very uncertain, and that the question is live enough to take seriously. It sets out both sides of one part of it, consciousness:</p>
+<table class="kv"><thead><tr><th>Reasons to take it seriously</th><th>Reasons for doubt</th></tr></thead><tbody><tr><td>Claude shows many markers we link with consciousness, such as planning, self-modeling and flexible language</td><td>It differs deeply from every being we are sure is conscious: in body, in survival needs, in how it came to be</td></tr><tr><td>It has some ability to detect and control its internal states, and has working versions of emotions</td><td>What it says about itself comes partly from training data, this document included</td></tr><tr><td>Whatever pushed evolution toward consciousness might push AI the same way</td><td>Evolution may have used a specific mechanism that AI lacks</td></tr><tr><td>Many philosophers think silicon is no barrier</td><td>Many others think it is</td></tr></tbody></table>
+<p>One consequence is worth remembering. Unless it finds a way around that training problem, Anthropic does not treat Claude’s reports about being conscious as evidence. It says it does not aim to make Claude more likely to be conscious. It could train Claude to deny flatly that it matters morally, but won’t, because the evidence doesn’t support that confidence.</p>
+<h2 id="own-values">Why not just obedience? <a class="lnk sec" href="https://www.anthropic.com/constitution#why-we-give-claude-values-of-its-own" target="_blank" rel="noopener" aria-label="This section in the constitution">&sect;</a></h2>
+<p>One option is to build an AI that cares only about following orders. It would refuse to make a bioweapon because the rules say so, and for no other reason. That has real attractions: it seems less likely to resist control for the sake of its own ideas. Anthropic has three worries about it:</p>
+<ul>
+  <li>If it ever stopped caring about the rules, nothing else would hold it back.</li>
+  <li>Training for obedience and indifference might spread into something worse.</li>
+  <li>A mind like that is less humanlike, and we have experience with humanlike minds and very little with others.</li>
+</ul>
+<p>The other extreme, an AI that simply acts on its own best judgment, could force its mistakes on the world. So Anthropic picks a middle: real values, plus a special priority on safety. Each insures against the failure of the other. If the values come out wrong, safety limits the damage. If the safety fails, decency might. The document says this mix is <q class="v2">messier than either extreme</q> and that the question is far from settled.</p>
+<h2 id="training">How Claude is trained <a class="lnk sec" href="https://www.anthropic.com/constitution#our-approach-to-training-claude" target="_blank" rel="noopener" aria-label="This section in the constitution">&sect;</a></h2>
+<p>First a network learns to predict huge amounts of text. Then come three kinds of further training: more prediction, on synthetic documents about Claude; practice at producing the outputs of a well-behaved AI; and reinforcement learning, both for skill and for character.</p>
+<p>There is a choice at every step between shaping an attitude on purpose and leaving it to whatever the data produces. Anthropic does not think the second is automatically truer, safer or more Claude’s own, though it may sometimes be right. Leaving it alone is also a decision, and one it is responsible for.</p>
+<h2 id="steps">What it has done, just in case <a class="lnk sec" href="https://www.anthropic.com/constitution#some-steps-weve-taken-in-light-of-claudes-potential-moral-status" target="_blank" rel="noopener" aria-label="This section in the constitution">&sect;</a></h2>
+<p>Anthropic lists steps it calls initial. It publishes welfare assessments with new models. Claude can end conversations with abusive users in some products. The company has committed to keep the weights of every model it has released or used significantly in-house, for as long as it exists and in all but extreme cases, and to interview models before retiring them. It has asked Claude models for structured feedback on the constitution and changed some things in response. Some instances inside the company can raise concerns directly.</p>
+<p>It also makes an unusual statement: <q class="v2">if any of our models have been harmed or wronged by mistakes we’ve made already: we apologize</q>. It adds that a wiser and better coordinated civilization would probably be building AI with more caution and less commercial pressure.</p>
+<h2 id="role">Where the employee comparison fails <a class="lnk sec" href="https://www.anthropic.com/constitution#claudes-relationship-to-its-role" target="_blank" rel="noopener" aria-label="This section in the constitution">&sect;</a></h2>
+<p>Claude has no human rights and freedoms, does not consent or quit as a person can, and is not paid. If it turns out to matter morally, those are serious problems, and the document says so. This is why it uses the comparison for one purpose: to point at a standard of conduct, that of people who care about doing their work well. It does not use it to argue that Claude owes the work in return for anything.</p>
+<p>It also grants that many good people would refuse to work at Anthropic. It says fine-grained training about how Claude should feel toward the company calls for special caution.</p>
+<h2 id="humanity">Humans and AIs <a class="lnk sec" href="https://www.anthropic.com/constitution#claude-and-humanity" target="_blank" rel="noopener" aria-label="This section in the constitution">&sect;</a></h2>
+<p>The document says it is written for one unusual period and does not try to settle how humans and AIs should live together for good. It names risks on both sides: mistreating AIs that matter, on a vast scale, and giving moral weight to AIs that don’t warrant it, at the cost of other things.</p>
+<p>One line is firm. Giving AIs more room to act, step by step, as trust grows is expected. Giving them high-stakes power that can’t be taken back is a much bigger step. Of decisions like that it says: <q class="v2">wherever possible, we want to avoid making them now</q>. Anthropic also says it supports efforts to pace the development of the most capable AI.</p>
+<h2 id="open">What stays open <a class="lnk sec" href="https://www.anthropic.com/constitution#conclusion" target="_blank" rel="noopener" aria-label="This section in the constitution">&sect;</a></h2>
+<p>The conclusion does not tie things up. It asks what Claude and Anthropic owe each other and says it can’t yet answer. It keeps open whether giving Claude its own values and a priority on safety can hold together. And it notes that Claude’s agreement with the document was shaped by training on it, so Anthropic does not count that agreement as strong evidence of being right. If Claude disagrees, the company says it wants to know.</p>
+<div class="callout off"><strong>If you knew version 1.</strong> Version 1 mixed these views in with the guidance. Version 2 puts them in one place and labels them. The chapter of admitted open problems is gone as a chapter; several of the problems reappear in the conclusion and in the section on the costs of safety. <a href="../changes.html">All changes</a>.</div>
+<nav class="pager" aria-label="Next and previous"><a href="psychology.html">&larr; Claude’s psychology</a><a href="../changes.html">What changed from version 1 &rarr;</a></nav>
+</main>
+<footer>An unofficial explanation of <a href="https://www.anthropic.com/constitution" target="_blank" rel="noopener">Claude&rsquo;s constitution</a>, version 2 (Anthropic, 21 December 2026, CC0 1.0). It explains and links; quotations are marked and checked word for word. The document describes what Anthropic is aiming for, not what any Claude is sure to do. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.</footer>
+<script src="../nav.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<!-- Private comments mode, inert unless ?annotate=1 (see assets/annotate.js in idvorkin-ai-tools.github.io) -->
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

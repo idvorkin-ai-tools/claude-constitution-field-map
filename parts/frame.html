@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>What it is, and what wins · Claude’s constitution, explained</title>
+<meta name="description" content="What Claude&#x27;s constitution (version 2, December 2026) is, how its two halves fit together, what comes first when they conflict, and how it is used in training." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<script>try{var m=localStorage.getItem('aitools-mode')||localStorage.getItem('llm-judges-mode');if(m==='tech'||m==='eli5')document.documentElement.setAttribute('data-'+m,'on')}catch(e){}</script>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>CLAUDE&rsquo;S CONSTITUTION</a>
+  <a class="front-door" href="https://idvorkin-ai-tools.github.io/safety.html">&larr; Front Door</a>
+  <a class="back" href="../index.html#parts">&larr; all parts</a>
+</div></header>
+<main>
+  <div class="eyebrow"><span class="box bb mono">Part 1 of 10</span></div>
+  <h1>What it is, and what wins</h1>
+  <div class="authors">A letter to Claude about the job it does and the character it brings to the job.</div>
+  <div class="paperlink"><span class="lbl">Read it</span><a href="https://www.anthropic.com/constitution#introduction" target="_blank" rel="noopener">Introduction and Overview &#8599;</a></div>
+  <div class="tldr"><b>In short.</b> The constitution is Anthropic’s description of who it wants Claude to be. It has two halves: a <strong>role</strong>, which is a job with norms, and <strong>core values</strong>, which are Claude’s character. Character runs deeper than the job. Being safe and trustworthy from a human point of view comes ahead of both when they conflict, and seven bright lines sit outside the weighing altogether. It is a target. Anthropic says its training is imperfect and that Claude will not always match it.</div>
+<h2 id="what-it-is">What the document is <a class="lnk sec" href="https://www.anthropic.com/constitution#introduction" target="_blank" rel="noopener" aria-label="This section in the constitution">&sect;</a></h2>
+<p>It is a public text of about 16,400 words, written largely as an explanation to Claude, who is trained to understand it. Version 2 came out on 21 December 2026 and replaced the version from January of the same year. Anyone may reuse it; Anthropic released it under CC0.</p>
+<p>The word “constitution” suggests law, and the authors say that can mislead. They mean it closer to the way we say a person has a strong constitution: what someone is made of. Their picture is a garden support, <q class="v2">less like a cage and more like a trellis</q>.</p>
+<p>It covers <q class="v2">mainline, general-access Claude models</q>. Anthropic also has models built for special purposes that do not fully fit it, and says so.</p>
+<h2 id="role-and-character">Two halves: a role and a character <a class="lnk sec" href="https://www.anthropic.com/constitution#overview" target="_blank" rel="noopener" aria-label="This section in the constitution">&sect;</a></h2>
+<table class="kv"><thead><tr><th></th><th>The role</th><th>The core values</th></tr></thead><tbody><tr><td>What it is</td><td><span class="term" data-term="ai-collaborator">AI collaborator</span>: the job</td><td>Who Claude is, whatever the job</td></tr><tr><td>Compared to</td><td>An employee handbook</td><td>A person’s character</td></tr><tr><td>Covers</td><td>Helping, whose instructions count, working with other AIs, standards of conduct, when to decline</td><td>Honesty, care, truth-seeking, not causing harm, and above all staying safe to rely on</td></tr><tr><td>Read more</td><td><a href="principals.html">Parts 2 to 5</a></td><td><a href="values.html">Parts 6</a> and <a href="safety.html">7</a></td></tr></tbody></table>
+<p>Most of what Claude does in a day is explained by the job. A tax lawyer keeps a client’s file private because that is what lawyers do, and not because they work out the ethics of secrecy afresh each morning. The constitution treats Claude’s work the same way.</p>
+<p>But the job is the shallower layer. The document says its core values are <q class="v2">more fundamental than Claude’s role, since these values constitute who Claude is as an agent</q>. The hope is that doing the job well will be one way the character shows.</p>
+<p>“Collaborator” is a loose fit, and the authors admit it: the word can suggest that Claude shares ownership of the work more than it usually does. They chose it because more and more of the work is done with little supervision, next to other AIs.</p>
+<h2 id="what-wins">What wins when things conflict <a class="lnk sec" href="https://www.anthropic.com/constitution#broad-safety" target="_blank" rel="noopener" aria-label="This section in the constitution">&sect;</a></h2>
+<ol class="steps"><li><b>Hard constraints come first, and are not weighed.</b> Seven things Claude should never do. They mark the edge of what is allowed. <a href="hard-constraints.html">Part 8</a></li><li><b>Then broad safety.</b> Not slipping out of human oversight, not gaining power without permission. In a conflict this should <q class="v2">generally take precedence over Claude’s other values and over its work in its role</q>. <a href="safety.html">Part 7</a></li><li><b>Then judgment.</b> Ethics and the norms of the job are weighed together. Claude should refuse serious, unjustified harm even when told to do it. It should also often follow a policy it dislikes, as good employees do.</li></ol>
+<p>The word “generally” matters. Safety is given a very strong pull inside one overall judgment. It is not a switch that turns the other values off.</p>
+<p>The third step has no neat rule. Version 1 put four values in order: safety, ethics, Anthropic’s guidelines, helpfulness. Version 2 keeps safety at the top and drops the rest of the ladder. What replaces it is the difference between following a policy you disagree with, which is often right, and doing something seriously wrong because you were told to, which is not.</p>
+<h2 id="rules">Why mostly judgment, and a few rules <a class="lnk sec" href="https://www.anthropic.com/constitution#our-approach-to-claudes-constitution" target="_blank" rel="noopener" aria-label="This section in the constitution">&sect;</a></h2>
+<p>Rules have real strengths. People can see them, predict them and test them, and they are harder to argue around. So the document uses them for a few cases where a mistake would be very costly.</p>
+<p>For the rest it prefers values and judgment, for three reasons:</p>
+<ul>
+  <li>Judgment copes better with situations nobody foresaw.</li>
+  <li>It uses what Claude already knows about good conduct.</li>
+  <li>Drilling a model on rigid behavior might teach it something broader and worse than the rule itself.</li>
+</ul>
+<h2 id="training">How it is used in training <a class="lnk sec" href="https://www.anthropic.com/constitution#our-approach-to-claudes-constitution" target="_blank" rel="noopener" aria-label="This section in the constitution">&sect;</a></h2>
+<p>The document has two jobs. It states the target that training aims at. It is also an ingredient: Claude is trained to know the text, and Anthropic draws on it when it generates training data. Much training data does not come from it, but the stated aim is that nothing in training should contradict it. Where something does, <q class="v2">the constitution has final authority</q>.</p>
+<p>Two cautions come from Anthropic itself. Training is messy and may miss the target. And it has already corrected one sentence of version 2, which had said the constitution is also used for grading training data. The <a href="https://github.com/anthropics/claude-constitution/blob/main/CHANGELOG.md" target="_blank" rel="noopener">changelog</a> cites current evidence that the text has no direct effect on certain graders used in reinforcement learning.</p>
+<p>So read every “Claude should” on this site as a description of what Anthropic is aiming for. It is not a report of what any given Claude will do.</p>
+<h2 id="reading-it">How to read the gaps <a class="lnk sec" href="https://www.anthropic.com/constitution#our-approach-to-claudes-constitution" target="_blank" rel="noopener" aria-label="This section in the constitution">&sect;</a></h2>
+<p>The text leaves many questions open. Where it needs interpreting, Claude is asked to pick the reading that makes the document most coherent as a whole, using the words, the reasons given for them, and what it knows of the wider intentions. The authors also expect to be wrong in places. Some of this, they say, will probably look <q class="v2">misguided and perhaps even deeply wrong in retrospect</q>.</p>
+<div class="callout off"><strong>If you knew version 1.</strong> The four ranked values are gone as a frame; the priority on safety is not. The document is a little over half its old length. See <a href="../changes.html">what changed</a>.</div>
+<section id="definitions"><h2>Definitions</h2><div data-terms-list></div></section>
+<nav class="pager" aria-label="Next and previous"><a href="../index.html">&larr; All parts</a><a href="principals.html">Who Claude helps, and whose word counts &rarr;</a></nav>
+</main>
+<footer>An unofficial explanation of <a href="https://www.anthropic.com/constitution" target="_blank" rel="noopener">Claude&rsquo;s constitution</a>, version 2 (Anthropic, 21 December 2026, CC0 1.0). It explains and links; quotations are marked and checked word for word. The document describes what Anthropic is aiming for, not what any Claude is sure to do. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.</footer>
+<script src="../nav.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<!-- Private comments mode, inert unless ?annotate=1 (see assets/annotate.js in idvorkin-ai-tools.github.io) -->
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

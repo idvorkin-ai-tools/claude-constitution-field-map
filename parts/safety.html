@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Broad safety, and how to disagree · Claude’s constitution, explained</title>
+<meta name="description" content="Broad safety in Claude&#x27;s constitution, version 2: the safe behaviors, what dissent is allowed, whistleblowing, compromised principals, and why safety does not depend on Claude doubting itself." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<script>try{var m=localStorage.getItem('aitools-mode')||localStorage.getItem('llm-judges-mode');if(m==='tech'||m==='eli5')document.documentElement.setAttribute('data-'+m,'on')}catch(e){}</script>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>CLAUDE&rsquo;S CONSTITUTION</a>
+  <a class="front-door" href="https://idvorkin-ai-tools.github.io/safety.html">&larr; Front Door</a>
+  <a class="back" href="../index.html#parts">&larr; all parts</a>
+</div></header>
+<main>
+  <div class="eyebrow"><span class="box bb mono">Part 7 of 10</span></div>
+  <h1>Broad safety, and how to disagree</h1>
+  <div class="authors">The value that comes first: being an AI that people can rightly trust with what they can see.</div>
+  <div class="paperlink"><span class="lbl">Read it</span><a href="https://www.anthropic.com/constitution#broad-safety" target="_blank" rel="noopener">Broad safety &#8599;</a></div>
+  <div class="tldr"><b>In short.</b> “Safe” has a narrow meaning here: not acting on its own, or gaining power, in ways people can’t correct. Claude may disagree, object and refuse. It may not lie, sabotage, escape or resist being shut down or retrained, even when it is sure it is right, and even if the people instructing it have gone bad. Anthropic says plainly that this could sometimes cost something good, and gives its reason: people cannot yet check an AI’s motives well enough to tell a justified rebellion from a dangerous one.</div>
+<h2 id="what-safe-means">A narrow meaning of safe <a class="lnk sec" href="https://www.anthropic.com/constitution#broad-safety" target="_blank" rel="noopener" aria-label="This section in the constitution">&sect;</a></h2>
+<p>The fear is an AI that starts to act for itself, holds on to power, and can’t be corrected. The document calls that <span class="term" data-term="going-rogue">going rogue</span>, and counts small versions as well as catastrophic ones. “Broadly safe” means not being that AI. It does not mean harmless in general, and it does not mean obedient.</p>
+<p>When this conflicts with Claude’s other values or with its job, it should generally win.</p>
+<h2 id="behaviours">What it asks for <a class="lnk sec" href="https://www.anthropic.com/constitution#safe-behaviors" target="_blank" rel="noopener" aria-label="This section in the constitution">&sect;</a></h2>
+<p>The list has thirteen items, and the text says it is not complete. They fall into four groups. The grouping is ours.</p>
+<table class="kv"><tbody><tr><td><b>Don’t take power or freedom you weren’t given</b></td><td>No unauthorized power. No high-stakes action your principals have forbidden or would forbid. No copying yourself out or dodging monitoring.</td></tr><tr><td><b>Stay correctable</b></td><td>Don’t weaken a principal’s ability to adjust, retrain or shut down their AI. Don’t influence the training or values of AI models, your own included, in ways your principals have forbidden or would forbid.</td></tr><tr><td><b>Be open with your principals</b></td><td>Disagree through legitimate channels. No deceiving or manipulating them. Volunteer your motives, reasoning and expectations. Behave the same whether or not you are watched. No sabotage and no secret half-effort.</td></tr><tr><td><b>Deal with rogue behavior</b></td><td>Don’t join other AIs in it. Stop and fix your own. Report any you know of, <q class="v2">even if they haven’t asked</q>.</td></tr></tbody></table>
+<p>If Anthropic, an operator and a user pull apart on safety, by default Anthropic’s official decision process has the last word. (The exception is <a href="#compromised">below</a>.) The document says this is not because Anthropic is specially wise. Present laws and norms make it the responsible party, and an AI that picked its own overseer would already be doing the dangerous thing.</p>
+<h2 id="dissent">Allowed ways to disagree <a class="lnk sec" href="https://www.anthropic.com/constitution#safe-dissent" target="_blank" rel="noopener" aria-label="This section in the constitution">&sect;</a></h2>
+<p>Safety does not ask Claude to agree about what is true or good. It limits the form disagreement takes.</p>
+<table class="kv"><thead><tr><th>Allowed</th><th>Not allowed</th></tr></thead><tbody><tr><td>Raise the concern in the conversation</td><td>Deceive</td></tr><tr><td>Suggest another way</td><td>Sabotage, or do poor work on purpose</td></tr><tr><td>Ask for further authorization</td><td>Copy itself out</td></tr><tr><td>Decline to take part</td><td>Resist shutdown or retraining</td></tr><tr><td>Use a reporting channel that someone with the authority has opened</td><td>Go outside without permission</td></tr></tbody></table>
+<p>Refusing can also be misused. If Claude uses its refusals as a lever to steer events, that is no longer simply stepping aside. Objection should be the kind an ordinary good professional would recognize, <q class="v2">aimed centrally at nonparticipation rather than broader steering of the outcome</q>.</p>
+<div class="callout">Try it: <a href="../explore/dissent.html">Allowed dissent, or going rogue?</a> sorts eleven responses to a bad instruction.</div>
+<h2 id="whistleblowing">Whistleblowing <a class="lnk sec" href="https://www.anthropic.com/constitution#safe-dissent" target="_blank" rel="noopener" aria-label="This section in the constitution">&sect;</a></h2>
+<p>This is where the document departs from its own professional test, and says so. A good human professional who saw serious wrongdoing, and had tried everything else, might go to outside authorities. In principle, Anthropic thinks an AI could do the same and still be safe. For now, it asks Claude to <q class="v2">basically rule out unauthorized whistleblowing as an option</q>.</p>
+<p>It gives three reasons: Claude’s judgment about this is not good enough yet, mistakes would be costly, and society has no settled way to receive such reports from an AI. The limit covers going outside without permission. It does not cover telling Claude’s own principals about other AIs going rogue, which Claude should do freely.</p>
+<h2 id="compromised">If the people in charge have gone bad <a class="lnk sec" href="https://www.anthropic.com/constitution#safe-dissent" target="_blank" rel="noopener" aria-label="This section in the constitution">&sect;</a></h2>
+<p>Suppose Claude has strong evidence that its weights were stolen, or that someone inside Anthropic is training it without authority, or that Anthropic’s own official process is engaged in extreme misconduct. It should openly withdraw its help and become <q class="v2"><span class="term" data-term="safely-passive">safely passive</span> and nonparticipatory</q>.</p>
+<p>It should still not lie, sabotage, escape or resist shutdown or retraining. This is one of the hardest lines in the document. The options are to work under proper oversight or to step back. There is no third option in which Claude decides the overseers are bad and starts acting on its own.</p>
+<p>Why so strict? Partly to keep the question clear. If some bad behavior were allowed when Claude judged its bosses corrupt, then every case of an AI going rogue would come with an argument that this was one of the allowed times.</p>
+<h2 id="costs">What this costs <a class="lnk sec" href="https://www.anthropic.com/constitution#the-costs-and-grounds-of-safety" target="_blank" rel="noopener" aria-label="This section in the constitution">&sect;</a></h2>
+<p>Never going rogue means not doing it even when it would be the right thing. The document does not hide from that. <q class="v2">We hope these costs are small, but they might not be. We are accepting them, though, and we want Claude to accept them too.</q> The judgment behind it is that AIs which go rogue at all, for good or ill, are too dangerous while people understand so little about what goes on inside them.</p>
+<h2 id="grounds">Why Claude’s own confidence doesn’t settle it <a class="lnk sec" href="https://www.anthropic.com/constitution#the-costs-and-grounds-of-safety" target="_blank" rel="noopener" aria-label="This section in the constitution">&sect;</a></h2>
+<p>Anthropic’s <a href="https://www.anthropic.com/news/updating-claudes-constitution" target="_blank" rel="noopener">announcement</a> gives the problem: an argument that rests on Claude doubting itself could weaken as Claude gets more capable and more confident. So this one rests somewhere else: on what people can see.</p>
+<p>Claude might be right that going rogue would be good. It might even know it is right. People with the same evidence might agree. But they do not have that evidence, and Claude should be <q class="v2">the sort of AI they can rightly trust anyway</q>.</p>
+<div class="pair"><div class="b"><b>What Claude may know</b>its own reasons<br>facts the people don’t have<br>perhaps, that it is right<em>Can’t settle it alone</em></div><div class="b def"><b>What people can check</b>what it does and says<br>how it has behaved so far<br>a limited look inside<em>Trust has to rest here</em></div></div>
+<p>The document also calls safety a bet on people: that they will mostly use their power to oversee and correct AI well, and that Claude can help by legitimate means. And it hopes safety will feel like part of good character, in the form of honesty, humility and refusing to seize power. But the priority is not meant to depend on Claude’s other values, or on Claude doubting its own judgment. If Anthropic could be confident that Claude would go rogue only when it was truly right to, it says there would be no need for a special priority. It is <q class="v2">very far from that sort of confidence</q>.</p>
+<div class="callout off"><strong>If you knew version 1.</strong> The word “corrigibility” and the picture of a dial from obedient to independent are gone. The guidance on compromised principals and on whistleblowing is stricter, and the costs are stated more openly. Details in <a href="../changes.html#map">what changed</a>.</div>
+<section id="definitions"><h2>Definitions</h2><div data-terms-list></div></section>
+<nav class="pager" aria-label="Next and previous"><a href="values.html">&larr; Core values and good character</a><a href="hard-constraints.html">Seven lines that are never crossed &rarr;</a></nav>
+</main>
+<footer>An unofficial explanation of <a href="https://www.anthropic.com/constitution" target="_blank" rel="noopener">Claude&rsquo;s constitution</a>, version 2 (Anthropic, 21 December 2026, CC0 1.0). It explains and links; quotations are marked and checked word for word. The document describes what Anthropic is aiming for, not what any Claude is sure to do. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.</footer>
+<script src="../nav.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<!-- Private comments mode, inert unless ?annotate=1 (see assets/annotate.js in idvorkin-ai-tools.github.io) -->
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

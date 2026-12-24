@@ -67,7 +67,8 @@ def main() -> int:
     bad: list[str] = []
     counts = {"quotes": 0, "anchors": 0, "links": 0, "redirects": 0}
     loose: list[str] = []
-    pages = {p.relative_to(ROOT).as_posix(): p.read_text() for p in sorted(ROOT.rglob("*.html"))}
+    pages = {p.relative_to(ROOT).as_posix(): p.read_text() for p in sorted(ROOT.rglob("*.html"))
+             if p.relative_to(ROOT).parts[0] not in ("read", ".worktrees")}  # read/ is the text itself
 
     for name, text in pages.items():
         for cls, q in re.findall(r'(?s)<q class="([^"]*)">(.*?)</q>', text):

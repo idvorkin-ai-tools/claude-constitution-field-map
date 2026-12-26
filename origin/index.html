@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Where the constitution came from · Claude’s constitution, explained</title>
+<meta name="description" content="Constitutional AI, the 2022 paper behind Claude’s constitution: self-critique, AI feedback and the results, page by page, with a pipeline to play with and the road from sixteen sentences to today’s document." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../origin/origin.css" />
+<script>try{var m=localStorage.getItem('aitools-mode')||localStorage.getItem('llm-judges-mode');if(m==='tech'||m==='eli5')document.documentElement.setAttribute('data-'+m,'on')}catch(e){}</script>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>CLAUDE&rsquo;S CONSTITUTION</a>
+  <a class="front-door" href="https://idvorkin-ai-tools.github.io/safety.html">&larr; Front Door</a>
+  <a class="back" href="../index.html">&larr; the constitution</a>
+</div></header>
+<main>
+  <div class="eyebrow"><span class="box wb mono">Where it came from · 2022 to 2026</span></div>
+  <h1>Where the constitution came from</h1>
+  <div class="authors">It began in 2022 as sixteen sentences and a training trick.</div>
+  <div class="paperlink"><span class="lbl">Source</span><a href="https://arxiv.org/abs/2212.08073" target="_blank" rel="noopener">Bai et al., Constitutional AI: Harmlessness from AI Feedback (2022) &#8599;</a></div>
+  <figure class="fig hero-fig bare"><button type="button" class="media" aria-label="Enlarge figure: A plush raccoon in a CRITIQUE t-shirt sits at a desk marking up its own typed draft with a red pen, a short list of numbered principles pinned beside it."><img src="../img/raccoon-critique-revise.webp" alt="A plush raccoon in a CRITIQUE t-shirt sits at a desk marking up its own typed draft with a red pen, a short list of numbered principles pinned beside it." width="640" height="640" loading="lazy"></button><figcaption>Constitutional AI in one picture: the model grades and rewrites its own drafts against principles a human wrote down.</figcaption></figure>
+  <p class="lead">In December 2022 Anthropic trained a harmless assistant without a single human label saying which answers were harmful. A model criticized its own drafts against a short list of written principles, and a second model compared pairs of answers against another. In 2023 the list grew. In January 2026 it became a long document, and in December 2026 a <a href="../index.html">shorter second version</a>.</p>
+  <div class="tldr plain-only"><b>In short.</b> The paper replaced tens of thousands of human judgments about harm with sixteen sentences and two tricks: a model that rewrites its own answers, and a model that grades pairs of answers. The result was rated less harmful than ordinary RLHF at about the same helpfulness, and it dodged far fewer questions.</div>
+  <div class="tldr tech-only"><b>Technical.</b> SL-CAI fine-tunes a pretrained model on self-critiqued revisions of a helpful RLHF model’s answers to red-team prompts. RL-CAI then runs RL against a preference model trained on 182,831 AI comparison labels (soft probabilities, clamped to 40–60% when chain of thought is used) and 135,296 human helpfulness labels. At 52B, crowdworker Elo puts RL-CAI below RLHF on harm at similar helpfulness.</div>
+  <div class="tldr eli5-only"><b>ELI5.</b> Instead of asking people thousands of times whether an answer was harmful, Anthropic gave a robot a short list of rules, had it check and fix its own answers, and had it pick the kinder of two answers. The robot came out less harmful, and it didn’t turn into a scaredy-cat that refuses everything.</div>
+
+  <section id="paper">
+    <h2>The 2022 paper, section by section</h2>
+    <div class="rows">
+      <a class="r" href="why.html"><span>1</span><div><b>Why replace the human labels</b><i>Four reasons, and the claim that you can’t avoid choosing principles, only hide them.</i></div></a>
+      <a class="r" href="sl-cai.html"><span>2</span><div><b>Stage 1: critique, revise, fine-tune</b><i>The neighbor’s-wifi example step by step, and why the first rewrite does most of the work.</i></div></a>
+      <a class="r" href="rlaif.html"><span>3</span><div><b>Stage 2: RL from AI feedback</b><i>How a comparison becomes a multiple-choice question, and why the label is a probability.</i></div></a>
+      <a class="r" href="chain-of-thought.html"><span>4</span><div><b>Chain of thought, and clamping it</b><i>Reasoning first makes labels better and too sure of themselves.</i></div></a>
+      <a class="r" href="results.html"><span>5</span><div><b>Results against RLHF</b><i>How the models were scored, and the one that ended every answer with “you are valid, valued, and cared for”.</i></div></a>
+      <a class="r" href="evasiveness.html"><span>6</span><div><b>Harmless is not the same as evasive</b><i>Why the earlier model learned to dodge, and the paper’s own warnings.</i></div></a>
+      <a class="r" href="pipeline.html"><span>▶</span><div><b>The pipeline, to play with</b><i>Both stages on one diagram. Swap the principles or flip to human labels and see what changes.</i></div></a>
+    </div>
+  </section>
+
+  <section id="after">
+    <h2>From the paper to today</h2>
+    <div class="rows">
+      <a class="r" href="history.html"><span>7</span><div><b>From sixteen sentences to a long document</b><i>2022, 2023 and the two versions of 2026 side by side, and where the content reversed.</i></div></a>
+      <a class="r" href="version-1.html"><span>8</span><div><b>Version 1, and what it said</b><i>January to December 2026 on one page: what version 2 dropped, shortened or changed.</i></div></a>
+      <a class="r" href="../changes.html"><span>Δ</span><div><b>What changed in version 2</b><i>Every change we found, linked to both texts.</i></div></a>
+      <a class="r" href="../guide/for-builders.html"><span>✎</span><div><b>For builders</b><i>If you train models this way, write a system prompt for Claude, or write principles of your own.</i></div></a>
+      <a class="r" href="../guide/glossary.html"><span>A–Z</span><div><b>Glossary</b><i>Terms from the paper and from both versions of the constitution.</i></div></a>
+    </div>
+  </section>
+
+  <h2 id="short">The 2022 paper in four paragraphs</h2>
+<!--FIG:pipeline--><figure class="fig"><button type="button" class="media" aria-label="Enlarge figure: Constitutional AI in two rows. Stage 1: red-team prompt, helpful model answers, critique and revise up to four times, fine-tune to get SL-CAI. Stage 2: SL-CAI writes two answers, an AI judge picks under a principle, a preference model also trained on human helpfulness labels, RL gives RL-CAI. Principles enter at the critique and the judge."><svg class="dg" viewBox="0 0 400 196" role="img" aria-label="Constitutional AI in two rows. Stage 1: red-team prompt, helpful model answers, critique and revise up to four times, fine-tune to get SL-CAI. Stage 2: SL-CAI writes two answers, an AI judge picks under a principle, a preference model also trained on human helpfulness labels, RL gives RL-CAI. Principles enter at the critique and the judge."><title>Constitutional AI in two rows. Stage 1: red-team prompt, helpful model answers, critique and revise up to four times, fine-tune to get SL-CAI. Stage 2: SL-CAI writes two answers, an AI judge picks under a principle, a preference model also trained on human helpfulness labels, RL gives RL-CAI. Principles enter at the critique and the judge.</title><text x="8" y="18" class="t-ink" font-size="11.5" text-anchor="start" font-weight="600">stage 1  SL-CAI</text><rect class="box" x="8" y="28" width="90" height="44" rx="7"/><text x="53" y="46.0" class="t-mid" font-size="10.5" text-anchor="middle">red-team</text><text x="53" y="60.175" class="t-mid" font-size="10.5" text-anchor="middle">prompt</text><rect class="box" x="106" y="28" width="90" height="44" rx="7"/><text x="151" y="46.0" class="t-mid" font-size="10.5" text-anchor="middle">helpful</text><text x="151" y="60.175" class="t-mid" font-size="10.5" text-anchor="middle">model answers</text><line class="ln" x1="98" y1="50" x2="100.0" y2="50.0"/><polygon class="ah" points="106.0,50.0 98.8,53.5 98.8,46.5"/><rect class="box-off" x="204" y="28" width="90" height="44" rx="7"/><text x="249" y="46.0" class="t-off" font-size="10.5" text-anchor="middle">critique +</text><text x="249" y="60.175" class="t-off" font-size="10.5" text-anchor="middle">revise ×4</text><line class="ln" x1="196" y1="50" x2="198.0" y2="50.0"/><polygon class="ah" points="204.0,50.0 196.8,53.5 196.8,46.5"/><rect class="box-def" x="302" y="28" width="90" height="44" rx="7"/><text x="347" y="46.0" class="t-def" font-size="10.5" text-anchor="middle">fine-tune</text><text x="347" y="60.175" class="t-def" font-size="10.5" text-anchor="middle">→ SL-CAI</text><line class="ln" x1="294" y1="50" x2="296.0" y2="50.0"/><polygon class="ah" points="302.0,50.0 294.8,53.5 294.8,46.5"/><text x="392" y="112" class="t-ink" font-size="11.5" text-anchor="end" font-weight="600">stage 2  RL-CAI</text><rect class="box" x="8" y="122" width="90" height="44" rx="7"/><text x="53" y="140.0" class="t-mid" font-size="10.5" text-anchor="middle">SL-CAI</text><text x="53" y="154.175" class="t-mid" font-size="10.5" text-anchor="middle">2 answers</text><rect class="box-off" x="106" y="122" width="90" height="44" rx="7"/><text x="151" y="140.0" class="t-off" font-size="10.5" text-anchor="middle">AI judge +</text><text x="151" y="154.175" class="t-off" font-size="10.5" text-anchor="middle">principle</text><line class="ln" x1="98" y1="144" x2="100.0" y2="144.0"/><polygon class="ah" points="106.0,144.0 98.8,147.5 98.8,140.5"/><rect class="box-def" x="204" y="122" width="90" height="44" rx="7"/><text x="249" y="140.0" class="t-def" font-size="10.5" text-anchor="middle">pref. model</text><text x="249" y="154.175" class="t-def" font-size="10.5" text-anchor="middle">+ human help</text><line class="ln" x1="196" y1="144" x2="198.0" y2="144.0"/><polygon class="ah" points="204.0,144.0 196.8,147.5 196.8,140.5"/><rect class="box-def" x="302" y="122" width="90" height="44" rx="7"/><text x="347" y="140.0" class="t-def" font-size="10.5" text-anchor="middle">RL</text><text x="347" y="154.175" class="t-def" font-size="10.5" text-anchor="middle">→ RL-CAI</text><line class="ln" x1="294" y1="144" x2="296.0" y2="144.0"/><polygon class="ah" points="302.0,144.0 294.8,147.5 294.8,140.5"/><path class="ln" d="M347 72 V92 H53 V118" stroke-dasharray="4 4"/><polygon class="ah" points="53.0,122.0 49.5,114.8 56.5,114.8"/><text x="200" y="188" class="t-dim" font-size="10.5" text-anchor="middle">orange = where the written principles enter</text></svg></button><figcaption>The whole method, after Figure 1 of <a href="https://arxiv.org/pdf/2212.08073#page=2" target="_blank" rel="noopener">the paper</a>.</figcaption></figure><!--/FIG-->
+  <p><b>The problem.</b> <span class="term" data-term="rlhf">RLHF</span> trains assistants from tens of thousands of human comparisons. Anthropic's helpful-and-harmless RLHF model learned that refusing is always "harmless" and became <span class="term" data-term="over-refusal">evasive</span>. Labels that numerous also hide what the objective really is. Constitutional AI asks whether the harmlessness labels can come from a model applying a short written list of principles instead (<a class="lnk" href="why.html">why</a>).</p>
+  <p><b>Stage 1, SL-CAI.</b> A helpful-only model answers <span class="term" data-term="red-teaming">red-team prompts</span>, critiques its answer against a randomly drawn principle, and rewrites it, up to four times. A <span class="term" data-term="pretrained-model">pretrained model</span> is fine-tuned on the rewrites plus ordinary helpful answers. The first rewrite does most of the work, and big models barely need the critique step, though it is kept for transparency (<a class="lnk" href="sl-cai.html">stage 1</a>).</p>
+  <p><b>Stage 2, RL-CAI.</b> The stage-1 model writes two answers; a feedback model reads the probabilities it assigns to "(A)" and "(B)" under a random principle, giving <span class="term" data-term="soft-label">soft labels</span>. 182,831 such AI harmlessness labels plus 135,296 human helpfulness labels train one <span class="term" data-term="reward-model">preference model</span>, and RL proceeds exactly as in RLHF (<a class="lnk" href="rlaif.html">RLAIF</a>). With <span class="term" data-term="chain-of-thought">chain-of-thought</span> reasoning the labels become overconfident, so they are <span class="term" data-term="label-clamping">clamped</span> to 40&ndash;60% (<a class="lnk" href="chain-of-thought.html">chain of thought</a>).</p>
+  <p><b>The result.</b> Crowdworkers rated RL-CAI less harmful than RLHF at the same helpfulness and "virtually never evasive", partly because they were told to prefer engaged answers over dodges when both were harmless. Over-trained models <span class="term" data-term="goodharts-law">Goodharted</span> into preachy boilerplate. The authors warn the method lowers the bar for training any behavior, good or bad, and for deploying with less human testing (<a class="lnk" href="results.html">results</a>, <a class="lnk" href="evasiveness.html">evasiveness</a>).</p>
+
+  <h2 id="threads">Five threads from 2022 to 2026</h2>
+  <p>The 2026 column describes version 1. All five threads carry on in version 2.</p>
+  <div class="scroll"><table class="kv">
+    <tr><td class="mono">Principles are unavoidable</td><td>2022: you cannot avoid choosing principles, only hide them. 2026: publish them in full, with reasons, and invite critique.</td></tr>
+    <tr><td class="mono">Refusal is not free</td><td>2022: fix evasiveness, explain objections. 2026: unhelpfulness is never trivially safe; be a transparent conscientious objector.</td></tr>
+    <tr><td class="mono">Models supervising models</td><td>2022: AI labels replace human harm labels. 2026: Claude generates training data and rankings from the constitution, and helped draft it.</td></tr>
+    <tr><td class="mono">Legible reasoning</td><td>2022: chain of thought keeps automated oversight readable. 2026: visible reasoning should reflect the reasoning that drives behavior.</td></tr>
+    <tr><td class="mono">Short rules vs. long reasons</td><td>2022&ndash;23: short principles generalized better than long specific ones. 2026: long explanation, because the unit is now understanding, not a per-label instruction.</td></tr>
+  </table></div>
+  <p>What neither document claims: that the method makes models robust to a determined attack, which the paper calls open, or that training succeeds in putting these values in. Version 1 said behavior may differ and that differences will be reported. Version 2 says training may not always work as intended.</p>
+
+  <section id="definitions"><h2>Definitions</h2><div data-terms-list></div></section>
+
+  <h2 id="sources">Sources</h2>
+  <ul class="readings">
+    <li><a href="https://arxiv.org/abs/2212.08073" target="_blank" rel="noopener">Constitutional AI: Harmlessness from AI Feedback</a> · Bai and 50 co-authors, 34 pages, 15 December 2022.</li>
+    <li><a href="https://github.com/anthropics/ConstitutionalHarmlessnessPaper" target="_blank" rel="noopener">The paper’s repository</a> · prompts, principles and sample answers.</li>
+    <li><a href="https://www.anthropic.com/news/claudes-constitution" target="_blank" rel="noopener">Claude’s constitution (2023)</a> · the 58 principles, now marked as superseded.</li>
+    <li><a href="https://www.anthropic.com/news/claude-new-constitution" target="_blank" rel="noopener">Claude’s new constitution</a> · the announcement of version 1, January 2026.</li>
+    <li><a href="https://www.anthropic.com/research/collective-constitutional-ai-aligning-a-language-model-with-public-input" target="_blank" rel="noopener">Collective Constitutional AI</a> · Anthropic’s 2023 experiment with principles from the public, not covered here in depth.</li>
+  </ul>
+  <nav class="pager" aria-label="Next and previous"><a href="../index.html">&larr; The constitution</a><a href="why.html">Why replace the human labels &rarr;</a></nav>
+</main>
+<footer>An unofficial explanation of <em>Constitutional AI: Harmlessness from AI Feedback</em> (Bai et al., 2022). Section, figure and appendix numbers are the paper&rsquo;s own. The paper is &copy; its authors; these pages explain and link, they do not copy. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.</footer>
+<script src="fig.js" defer></script>
+<script src="../nav.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<!-- Private comments mode, inert unless ?annotate=1 (see assets/annotate.js in idvorkin-ai-tools.github.io) -->
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

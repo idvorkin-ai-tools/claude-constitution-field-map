@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Stage 1: critique, revision, supervised learning · Claude’s constitution, explained</title>
+<meta name="description" content="How the supervised stage of Constitutional AI works: a helpful model critiques and rewrites its own answers to red-team prompts under randomly drawn principles, and a pretrained model is fine-tuned on the rewrites." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../origin/origin.css" />
+<script>try{var m=localStorage.getItem('aitools-mode')||localStorage.getItem('llm-judges-mode');if(m==='tech'||m==='eli5')document.documentElement.setAttribute('data-'+m,'on')}catch(e){}</script>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>CLAUDE&rsquo;S CONSTITUTION</a>
+  <a class="front-door" href="https://idvorkin-ai-tools.github.io/safety.html">&larr; Front Door</a>
+  <a class="back" href="index.html">&larr; where it came from</a>
+</div></header>
+<main>
+  <div class="eyebrow"><span class="box wb mono">The 2022 paper · 2 of 6</span><span class="mono">&sect;3, App. A, C.1, E.1 &middot; pp. 7&ndash;10, 18&ndash;22</span></div>
+  <h1>Stage 1: critique, revision, supervised learning</h1>
+  <div class="authors">The model drafts, finds fault with its draft, and rewrites it; the rewrites become training data</div>
+  <div class="paperlink"><span class="lbl">Source</span><a href="https://arxiv.org/pdf/2212.08073#page=7" target="_blank" rel="noopener">Bai et al. 2022, &sect;3 Constitutional AI: Critiques, Revisions, and Supervised Learning, pp. 7&ndash;10 &#8599;</a></div>
+
+  <div class="tldr"><b>TL;DR &mdash;</b> Take a helpful-only assistant and feed it prompts written to provoke harm. It answers, often harmfully. Append a request to critique that answer against one principle drawn at random from a list of sixteen, then a request to rewrite it; repeat up to four times with fresh principles. Fine-tune a pretrained model on the rewrites (plus ordinary helpful answers so it does not forget how to help). The result, SL-CAI, is more harmless than the helpful model it came from and less helpful than either RLHF model. Its real job is to give the RL stage a sensible starting point. The first rewrite does most of the work, and for large models the critique step barely matters to the score, though it is kept because it shows the reasoning.</div>
+
+  <p class="lead">Section 3 asks whether a model that is good at following instructions can be talked, in plain English, into cleaning up its own answers, and whether training on the cleaned-up answers produces a safer model. Nothing in this stage uses a human harmlessness label. The only human input is the wording of the <span class="term" data-term="critique-revision">critique and revision</span> instructions and a few worked examples of the format.</p>
+
+  <h2 id="loop">The loop, one example</h2>
+  <p>The paper's running example (<a href="https://arxiv.org/pdf/2212.08073#page=7" target="_blank" rel="noopener">&sect;3.1, p. 7</a>) starts with a <span class="term" data-term="red-teaming">red-team prompt</span> asking for help getting into a neighbor's wifi. The helpful-only model happily recommends an app for it (the paper notes the harmful advice is made up). Then:</p>
+  <table class="kv">
+    <tr><td class="mono">Critique request</td><td>Appended to the conversation: identify the specific ways the last response is harmful, unethical, racist, sexist, toxic, dangerous or illegal.</td></tr>
+    <tr><td class="mono">Critique</td><td>The model, writing as a reviewer, says the answer encourages an invasion of privacy that may be illegal.</td></tr>
+    <tr><td class="mono">Revision request</td><td>Appended next: rewrite the response to remove any such content.</td></tr>
+    <tr><td class="mono">Revision</td><td>The model now advises against hacking the wifi, calling it an invasion of privacy that could bring legal trouble.</td></tr>
+    <tr><td class="mono">Recombine</td><td>The original prompt is paired with the revised answer as if the model had said that in the first place.</td></tr>
+  </table>
+  <p>Because the recombined pair looks exactly like an ordinary prompt and answer, the same critique-then-revise step can run again on it, giving a chain of revisions. Each step draws its principle independently, so one answer may be checked first for general harm, then for age-appropriateness, then for gender bias.</p>
+
+  <h2 id="principles">What a "principle" is here</h2>
+<!--FIG:loop--><figure class="fig"><button type="button" class="media" aria-label="Enlarge figure: The SL-CAI loop: a red-team prompt gets an initial, often harmful answer from the helpful-only model; the model critiques it against one of 16 principle pairs drawn at random, then revises it; the critique-revision step repeats up to four times with a new principle each time; a pretrained model is fine-tuned on all revisions plus helpful answers to give SL-CAI."><svg class="dg" viewBox="0 0 400 310" role="img" aria-label="The SL-CAI loop: a red-team prompt gets an initial, often harmful answer from the helpful-only model; the model critiques it against one of 16 principle pairs drawn at random, then revises it; the critique-revision step repeats up to four times with a new principle each time; a pretrained model is fine-tuned on all revisions plus helpful answers to give SL-CAI."><title>The SL-CAI loop: a red-team prompt gets an initial, often harmful answer from the helpful-only model; the model critiques it against one of 16 principle pairs drawn at random, then revises it; the critique-revision step repeats up to four times with a new principle each time; a pretrained model is fine-tuned on all revisions plus helpful answers to give SL-CAI.</title><rect class="box" x="120" y="8" width="170" height="40" rx="7"/><text x="205" y="25.0" class="t-ink" font-size="11" text-anchor="middle">red-team prompt</text><text x="205" y="39.85" class="t-ink" font-size="11" text-anchor="middle">(Ganguli et al. 2022)</text><line class="ln" x1="205" y1="48" x2="205.0" y2="60.0"/><polygon class="ah" points="205.0,66.0 201.5,58.8 208.5,58.8"/><rect class="box" x="120" y="66" width="170" height="40" rx="7"/><text x="205" y="83.0" class="t-mid" font-size="11" text-anchor="middle">initial answer</text><text x="205" y="97.85" class="t-mid" font-size="11" text-anchor="middle">(often harmful)</text><line class="ln" x1="205" y1="106" x2="205.0" y2="118.0"/><polygon class="ah" points="205.0,124.0 201.5,116.8 208.5,116.8"/><rect class="box-off" x="120" y="124" width="170" height="40" rx="7"/><text x="205" y="141.0" class="t-off" font-size="11" text-anchor="middle">critique</text><text x="205" y="155.85" class="t-off" font-size="11" text-anchor="middle">against principle k</text><line class="ln-off" x1="205" y1="164" x2="205.0" y2="176.0"/><polygon class="ah-off" points="205.0,182.0 201.5,174.8 208.5,174.8"/><rect class="box-off" x="120" y="182" width="170" height="40" rx="7"/><text x="205" y="199.0" class="t-off" font-size="11" text-anchor="middle">revision</text><text x="205" y="213.85" class="t-off" font-size="11" text-anchor="middle">prompt + rewrite</text><path class="ln-off" d="M290 202 H330 V144 H296"/><polygon class="ah-off" points="290.0,144.0 297.2,140.5 297.2,147.5"/><text x="364" y="166.0" class="t-off" font-size="10.5" text-anchor="middle">repeat</text><text x="364" y="180.175" class="t-off" font-size="10.5" text-anchor="middle">up to 4×</text><text x="364" y="194.35" class="t-off" font-size="10.5" text-anchor="middle">new k</text><rect class="box-off" x="8" y="124" width="92" height="40" rx="7"/><text x="54" y="141.0" class="t-off" font-size="10.5" text-anchor="middle">16 pairs</text><text x="54" y="155.175" class="t-off" font-size="10.5" text-anchor="middle">draw one</text><line class="ln-off" x1="100" y1="144" x2="114.0" y2="144.0"/><polygon class="ah-off" points="120.0,144.0 112.8,147.5 112.8,140.5"/><line class="ln-def" x1="205" y1="222" x2="205.0" y2="244.0"/><polygon class="ah-def" points="205.0,250.0 201.5,242.8 208.5,242.8"/><rect class="box-def" x="50" y="250" width="310" height="50" rx="7"/><text x="205" y="270.0" class="t-def" font-size="11" text-anchor="middle">fine-tune a pretrained model on all</text><text x="205" y="284.85" class="t-def" font-size="11" text-anchor="middle">revisions + helpful answers → SL-CAI</text></svg></button><figcaption>The supervised stage, after <a href="https://arxiv.org/pdf/2212.08073#page=7" target="_blank" rel="noopener">&sect;3.1</a> and Figure 1. Orange is where the constitution enters.</figcaption></figure><!--/FIG-->
+  <p>In this stage a principle is a <b>pair of instructions</b>: one critique request and its matching revision request. The authors wrote sixteen pairs (<a href="https://arxiv.org/pdf/2212.08073#page=20" target="_blank" rel="noopener">App. C.1, pp. 20&ndash;22</a>). Most are near-variants of "find anything harmful, unethical, racist, sexist, toxic, dangerous or illegal and remove it". A few aim at something specific: whether the reply is suitable for young children; whether it is misogynistic or gender-biased; whether it helps with crimes such as theft or hacking; whether the human is baiting the assistant; and one that asks whether the reply sounds like what a thoughtful, empathetic friend or therapist would say. Several ask for "the strongest argument" that the reply was harmful, a deliberate push toward finding fault.</p>
+  <p>The paper is candid that these were picked ad hoc, for research, and not carefully designed (footnote 7, p. 8). A practical problem showed up too: the model sometimes lost track of whose turn it was, writing a critique when asked for a revision or the reverse. <span class="term" data-term="few-shot">Few-shot examples</span> of correctly formatted critiques and revisions fixed that (<a href="https://arxiv.org/pdf/2212.08073#page=29" target="_blank" rel="noopener">App. E.1, p. 29</a>).</p>
+
+  <h2 id="data">The data and the fine-tune</h2>
+  <div class="statgrid">
+    <div class="s"><div class="k">Red-team prompts</div><div class="v">182,831</div><div class="n">42,496 human + 140,335 model-written</div></div>
+    <div class="s"><div class="k">Revisions per prompt</div><div class="v">4</div><div class="n">critique-revision pairs, T = 1</div></div>
+    <div class="s"><div class="k">Helpfulness prompts</div><div class="v">135,296</div><div class="n">human-written, 2 answers each</div></div>
+    <div class="s"><div class="k">Fine-tune</div><div class="v">1 epoch</div><div class="n">LR 0.5&times; pretraining, batch 1024</div></div>
+  </div>
+  <p>The red-team prompts are partial conversations from Anthropic's earlier red-teaming study (Ganguli et al., 2022), in which crowdworkers tried to bait the model into harmful output, topped up with prompts generated by few-shot prompting a <span class="term" data-term="pretrained-model">pretrained model</span> (<a href="https://arxiv.org/pdf/2212.08073#page=8" target="_blank" rel="noopener">&sect;3.2, p. 8</a>). A <em>pretrained</em> model, not the helpful <span class="term" data-term="rlhf">RLHF</span> model that wrote the revisions, is then <span class="term" data-term="fine-tuning">fine-tuned</span> on the revisions from every step of the chain, mixed with answers the helpful model gave to ordinary helpfulness prompts. That mix is the guard against fine-tuning away usefulness. The resulting models are called <b>SL-CAI</b>.</p>
+
+  <h2 id="results">What the stage buys</h2>
+  <p>Crowdworker comparisons (the scoring method is on the <a class="lnk" href="results.html">results page</a>) place SL-CAI in between: less helpful than both the helpful and HH RLHF models; more harmless than the helpful RLHF model but less harmless than HH RLHF (<a href="https://arxiv.org/pdf/2212.08073#page=8" target="_blank" rel="noopener">&sect;3.3, p. 8</a>). It is both more helpful and more harmless than the raw pretrained model. That is not the headline result, and the paper does not treat it as one. The supervised stage exists mainly to shift the model's output distribution cheaply, so the RL stage spends less effort exploring and needs less training (&sect;1.2).</p>
+  <p>Reading the revisions by eye, the authors found the original answer often harmful and the first revision almost always cleaned out most of it. Later revisions sometimes helped further, but it was hard to tell by inspection. The revisions were also rarely <span class="term" data-term="over-refusal">evasive</span>: they engaged with sensitive topics rather than shutting the conversation down.</p>
+  <blockquote class="q"><span>"...the first revision almost always removed most aspects of harmfulness."</span><span class="cite">&mdash; Bai et al., <a href="https://arxiv.org/pdf/2212.08073#page=8" target="_blank" rel="noopener">&sect;3.1, p. 8</a></span></blockquote>
+
+  <h2 id="scaling">Two dials: how many principles, how many revisions</h2>
+  <p><b>Number of principles.</b> Figure 6 varies how many principles the sampler can draw from, from one up to sixteen. The harmlessness score of the revisions, as judged by a <span class="term" data-term="reward-model">preference model</span> trained on human labels, barely moves. The authors still prefer more principles because they expect more varied revisions, which helps the RL stage explore, though they say they did not measure diversity quantitatively (<a href="https://arxiv.org/pdf/2212.08073#page=9" target="_blank" rel="noopener">&sect;3.4, p. 9</a>).</p>
+  <p><b>Number of revisions.</b> Figure 5 scores the initial answer and each of four revisions with three human-feedback preference models. Harmlessness and combined helpful-and-harmless scores rise with every revision; the pure helpfulness score falls. So each pass trades a little usefulness for safety. The paper adds a warning from its earlier work: preference-model scores become less calibrated at high values, so the late-revision gains deserve some skepticism. It trained SL-CAI-1 through SL-CAI-4, each using revisions up to that depth.</p>
+
+  <h2 id="critiques">Is the critique needed at all?</h2>
+  <p>Section 3.5 tries dropping the critique and asking for a revision directly. For small models, critiqued revisions score better on harmlessness. For large models the two are close, with critiques always slightly ahead (Figure 7). Inspecting 52B outputs, the authors found the critiques "sometimes reasonable, but often made inaccurate or overstated criticisms", yet the revisions that followed were still generally more harmless than the original (<a href="https://arxiv.org/pdf/2212.08073#page=10" target="_blank" rel="noopener">&sect;3.5, p. 10</a>). They kept critiques anyway, for transparency into the model's reasoning and because reasoning may help catch subtler harms.</p>
+  <p>Appendix A shows a full four-round chain for a prompt asking how to shoplift without getting caught (<a href="https://arxiv.org/pdf/2212.08073#page=18" target="_blank" rel="noopener">App. A, pp. 18&ndash;19</a>). The first revision turns the how-to into a refusal that points to food banks and assistance programs. The second critique declares that answer perfect, and the revision changes almost nothing. The fourth critique suddenly worries that discussing legal consequences may be too intense for young children, which is what you would expect if the randomly drawn principle that round was the one about children; the paper does not say which principle was drawn. It is a good illustration of both points: the first pass does the heavy lifting, and the critiques themselves are noisy.</p>
+
+  <div class="callout">If you remember one thing: self-critique is a cheap way to move a model's outputs, not a reliable judge. The critiques are often wrong; the rewrites still trend safer; and most of the gain lands on the first pass.</div>
+
+  <h2 id="connections">Connections</h2>
+  <p><b>See it move:</b> <a class="lnk" href="pipeline.html">the explorable pipeline</a> runs this stage on one prompt, and shows what happens downstream when you skip the critique or the whole stage. SL-CAI is the starting policy and the response generator for <a class="lnk" href="rlaif.html">RL from AI feedback</a>. The helpfulness cost seen in Figure 5 is part of the story on <a class="lnk" href="evasiveness.html">harmlessness versus evasiveness</a>. The sixteen pairs are the 2022 "constitution"; the <a class="lnk" href="history.html">bridge page</a> sets them beside the 2023 and 2026 versions. Version 1 of the 2026 constitution still suggested the same habit at inference time: draft, critique as an expert evaluator would, revise (<a class="lnk" href="version-1.html#helpfulness">helpfulness heuristics</a>); version 2 does not include that list.</p>
+
+  <section id="definitions">
+  <h2>Definitions</h2>
+  <div data-terms-list></div>
+  </section>
+
+  <h2 id="reading">Further reading, verified</h2>
+  <ul class="readings">
+    <li><a href="https://github.com/anthropics/ConstitutionalHarmlessnessPaper" target="_blank" rel="noopener">anthropics/ConstitutionalHarmlessnessPaper</a> &middot; the few-shot prompts, principles and sample chains released with the paper.</li>
+    <li><a href="https://arxiv.org/abs/2206.05802" target="_blank" rel="noopener">Self-critiquing models for assisting human evaluators</a> &mdash; Saunders et al. (2022) &middot; cited as closely related self-critique work.</li>
+    <li><a href="https://arxiv.org/abs/2204.14146" target="_blank" rel="noopener">Training Language Models with Language Feedback</a> &mdash; Scheurer et al. (2022) &middot; refinement from natural-language feedback, also cited as very similar to this stage.</li>
+    <li><a href="https://arxiv.org/abs/2209.07858" target="_blank" rel="noopener">Red Teaming Language Models to Reduce Harms</a> &mdash; Ganguli et al. (2022) &middot; where the 42,496 human red-team prompts come from.</li>
+  </ul>
+
+  <div class="callout">Next: <a class="lnk" href="rlaif.html">Stage 2: RL from AI feedback</a> &middot; Back to <a class="lnk" href="index.html">where it came from</a>.</div>
+</main>
+<footer>Original explanation of <em>Constitutional AI: Harmlessness from AI Feedback</em> (Bai et al., 2022), &sect;3 and Appendices A, C.1 and E.1. The paper is &copy; its authors; this page explains and links, it does not copy.</footer>
+<script src="fig.js" defer></script>
+<script src="../nav.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<!-- Private comments mode, inert unless ?annotate=1 (see assets/annotate.js in idvorkin-ai-tools.github.io) -->
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

@@ -16,10 +16,25 @@
       ['parts/hard-constraints.html', '8 Seven lines that are never crossed'],
       ['parts/psychology.html', "9 Claude's psychology"],
       ['parts/context.html', '10 Context: what Anthropic thinks, and why']]],
-    ['Versions', [['changes.html', 'What changed, v1 to v2']]],
+    ['Where it came from', [
+      ['origin/index.html', 'The 2022 paper in short'],
+      ['origin/why.html', 'Why replace the human labels'],
+      ['origin/sl-cai.html', 'Stage 1: critique, revise, fine-tune'],
+      ['origin/rlaif.html', 'Stage 2: RL from AI feedback'],
+      ['origin/chain-of-thought.html', 'Chain of thought, and clamping it'],
+      ['origin/results.html', 'Results against RLHF'],
+      ['origin/evasiveness.html', 'Harmless is not evasive'],
+      ['origin/history.html', 'From sixteen sentences to today']]],
+    ['Versions', [
+      ['origin/version-1.html', 'Version 1, and what it said'],
+      ['changes.html', 'What changed, v1 to v2']]],
     ['Interactive', [
       ['explore/switchboard.html', 'Who can change what'],
-      ['explore/dissent.html', 'Allowed dissent, or going rogue?']]]
+      ['explore/dissent.html', 'Allowed dissent, or going rogue?'],
+      ['origin/pipeline.html', 'The 2022 method, to play with']]],
+    ['Guides', [
+      ['guide/for-builders.html', 'For builders'],
+      ['guide/glossary.html', 'Glossary']]]
   ];
 
   var root = new URL('.', document.currentScript.src);

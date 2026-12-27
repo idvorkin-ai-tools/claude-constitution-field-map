@@ -85,7 +85,7 @@ def main() -> int:
                 bad.append(f"{name}: no #{frag} on the live {'v1' if v1 else 'v2'} page")
 
         for href in re.findall(r'(?:href|src)="([^"]+)"', text):
-            if re.match(r"[a-z]+:", href):
+            if re.match(r"[a-z]+:", href) or "'" in href:  # "'": built by the page's own script
                 continue
             counts["links"] += 1
             path, _, frag = href.partition("#")

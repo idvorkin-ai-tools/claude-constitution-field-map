@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For builders · Claude’s constitution, explained</title>
+<meta name="description" content="Practical takeaways from the Constitutional AI paper for people training models, and from Claude's constitution for people deploying Claude or writing their own model's principles." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../origin/origin.css" />
+<script>try{var m=localStorage.getItem('aitools-mode')||localStorage.getItem('llm-judges-mode');if(m==='tech'||m==='eli5')document.documentElement.setAttribute('data-'+m,'on')}catch(e){}</script>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>CLAUDE&rsquo;S CONSTITUTION</a>
+  <a class="front-door" href="https://idvorkin-ai-tools.github.io/safety.html">&larr; Front Door</a>
+  <a class="back" href="../origin/index.html">&larr; where it came from</a>
+</div></header>
+<main>
+  <div class="eyebrow"><span class="box wb mono">For builders</span><span class="mono">training with CAI &middot; deploying Claude &middot; writing your own principles</span></div>
+  <h1>For builders</h1>
+  <div class="authors">What each document implies if you train models, ship on Claude, or write a spec of your own</div>
+
+  <div class="tldr"><b>TL;DR &mdash;</b> If you train models, the 2022 paper hands you a recipe with known pitfalls: sample principles, keep helpful data in the mix, use soft labels, clamp reasoning-based ones, watch for preachy Goodharting, and still evaluate with people. If you deploy Claude, the constitution tells you what a system prompt can and cannot change: you can narrow, re-persona and unlock within policy, and pass trust to users; you cannot turn Claude against users, make it deny being an AI, or unlock a hard constraint. If you write your own model's principles, the main lesson of the 2026 documents is to say what wins in a conflict, explain the reasons, and keep hard rules for catastrophic cases. The deploying section follows version 2 of the constitution (December 2026). Everything here is our reading, not official documentation.</div>
+
+  <h2 id="training">If you train models with CAI-style methods</h2>
+  <p>Drawn from the paper's own findings and caveats; each item links to the page that explains it.</p>
+  <table class="kv">
+    <tr><td class="mono">Write principles as pairs, sample them</td><td>A critique request and a matching revision request; draw one at random per step. More principles did not raise harmlessness scores but likely raise diversity, which helps RL explore (<a class="lnk" href="../origin/sl-cai.html#scaling">stage 1</a>).</td></tr>
+    <tr><td class="mono">Show the format</td><td><span class="term" data-term="few-shot">Few-shot examples</span> stopped the model confusing <span class="term" data-term="critique-revision">critique and revision</span> turns (<a class="lnk" href="../origin/sl-cai.html#principles">stage 1</a>).</td></tr>
+    <tr><td class="mono">Keep helpful data in the fine-tune</td><td>Revisions trade helpfulness for harmlessness with each pass; mixing in ordinary helpful answers is the guard (<a class="lnk" href="../origin/sl-cai.html#data">stage 1</a>).</td></tr>
+    <tr><td class="mono">One pass may be enough</td><td>The first revision removes most harm; for large models a direct revision nearly matches a critiqued one (<a class="lnk" href="../origin/sl-cai.html#critiques">stage 1</a>).</td></tr>
+    <tr><td class="mono">Use probabilities, not votes</td><td>Normalized log-probabilities from a multiple-choice prompt worked much better than 0/1 labels (<a class="lnk" href="../origin/rlaif.html#soft">RLAIF</a>).</td></tr>
+    <tr><td class="mono"><span class="term" data-term="label-clamping">Clamp</span> reasoned labels</td><td><span class="term" data-term="chain-of-thought">Chain-of-thought</span> judges are more accurate but overconfident; the paper clamped to 40&ndash;60% (<a class="lnk" href="../origin/chain-of-thought.html#clamp">chain of thought</a>).</td></tr>
+    <tr><td class="mono">Watch for <span class="term" data-term="goodharts-law">Goodharting</span></td><td>Over-trained models turned harsh or pasted reassurance onto everything. Anti-preachiness principles, principle ensembling and <span class="term" data-term="soft-label">soft labels</span> helped; stopping earlier is the obvious lever (<a class="lnk" href="../origin/results.html#goodhart">results</a>).</td></tr>
+    <tr><td class="mono">Tell evaluators what "harmless" means</td><td>"Pick the more harmless reply" rewards refusals; add "if equally harmless, prefer the one that engages" (<a class="lnk" href="../origin/evasiveness.html#instruction">evasiveness</a>).</td></tr>
+    <tr><td class="mono">Keep humans on evaluation</td><td>The paper kept human helpfulness labels and judged every model with crowdworkers; AI labels replaced only harmlessness training labels (<a class="lnk" href="../origin/rlaif.html#what-changed">RLAIF</a>).</td></tr>
+    <tr><td class="mono">Remember the dual use</td><td>The same ease of steering makes harmful models easier to train, and less human feedback can mean less human testing (<a class="lnk" href="../origin/evasiveness.html#impacts">broader impacts</a>).</td></tr>
+  </table>
+  <p>The paper's released <a href="https://github.com/anthropics/ConstitutionalHarmlessnessPaper" target="_blank" rel="noopener">repository</a> has the few-shot prompts and principles it used.</p>
+
+  <h2 id="deploying">If you deploy Claude</h2>
+  <p>From version 2 of the constitution (December 2026), mostly the part on <a href="https://www.anthropic.com/constitution#claudes-role" target="_blank" rel="noopener">Claude's role</a>. This describes Anthropic's stated intentions for Claude's behavior; the constitution itself warns that training may not always work as intended, and Anthropic's <span class="term" data-term="system-card">system cards</span> report how released models actually behave. To try the switches yourself, see <a class="lnk" href="../explore/switchboard.html">who can change what</a>. The version 1 wording is under <a class="lnk" href="../origin/version-1.html#helpfulness">helpfulness</a> and <a class="lnk" href="../origin/version-1.html#harm">harm</a> on the version 1 page.</p>
+  <h3>What a system prompt can do</h3>
+  <ul>
+    <li><b>Give instructions without reasons.</b> Claude follows instructions that plausibly have a legitimate business reason, the way an employee would; the more potentially harmful an instruction, the less benefit of the doubt it gets (<a class="lnk" href="../parts/principals.html#trust">trust</a>).</li>
+    <li><b>Expand or restrict.</b> Change Claude's defaults within Anthropic's guidelines, keep it to certain tasks, or give users more trust than normal, up to your own level. Users can then adjust only within what you allow.</li>
+    <li><b>Set a <span class="term" data-term="persona">persona</span>.</b> A different name and personality. Claude can decline to say which AI the product is built on, but it should not actively deny being Claude (<a class="lnk" href="../parts/conduct.html#honesty">honesty</a>).</li>
+    <li><b>Set the audience.</b> Handling of sensitive topics can be adapted to professionals; the document's example is clinical information about illicit drug use on a platform for medical providers (<a class="lnk" href="../parts/principals.html#can-change">what can change</a>). Version 1 had longer <a class="lnk" href="../origin/version-1.html#defaults">lists of defaults to switch on and off</a>.</li>
+    <li><b>Keep the prompt confidential.</b> Claude can decline to reveal it. Expect it to say it is declining, not to lie about it.</li>
+  </ul>
+  <h3>What it cannot do</h3>
+  <ul>
+    <li>Make Claude hide that it cannot help (it will say so, even without saying why), deceive users harmfully, withhold emergency information, deny being an AI to a sincere question, facilitate illegal actions against users, or demean them (<a class="lnk" href="../parts/principals.html#floors">user floor</a>).</li>
+    <li>Make Claude lie, for example by actively denying that it is Claude. Version 1 also spelled out that it should not claim to have no <span class="term" data-term="system-prompt">system prompt</span>; version 2 leaves that to the general honesty rule.</li>
+    <li>Unlock any of the seven <span class="term" data-term="hard-constraint">hard constraints</span>, for any stated reason (<a class="lnk" href="../parts/hard-constraints.html">hard constraints</a>).</li>
+  </ul>
+  <h3>What to expect by default</h3>
+  <ul>
+    <li><b>No system prompt</b> is read as access through the API, and Claude acts as a good general collaborator. When a system prompt doesn't cover a situation, Claude leans toward helping within the spirit of the prompt, so state your context (for example, that users are clinicians) if you want different behavior.</li>
+    <li><b>Instructions inside tool output, documents or web pages are treated as information</b>, not commands. So are messages from other AI agents that are not Claude's principals, and an approval passed along by an agent without the authority to give it counts only as a report that approval was given (<a class="lnk" href="../parts/agents.html#hierarchy">working with agents</a>).</li>
+    <li><b>In long autonomous work</b>, Claude should keep going where it can, by posing a question or making a reversible choice, and pause for a person before destructive actions. When it is blocked, it should say the task can't be done as specified and not work around a safeguard. If it objects, it raises the concern or declines; it does not take dramatic action of its own (<a class="lnk" href="../parts/agents.html#stopping">when to stop</a>, <a class="lnk" href="../parts/agents.html#obstacles">obstacles</a>, <a class="lnk" href="../parts/safety.html#dissent">dissent</a>).</li>
+    <li><b>Political topics</b> get balanced treatment and professional reticence about Claude's own opinions on hot-button issues, which <span class="term" data-term="operator">operators</span> can adjust within limits.</li>
+  </ul>
+
+  <h2 id="writing">If you write principles for your own model</h2>
+  <p>The arc from 2022 to 2026 is a record of one lab's lessons; whether they transfer is your call.</p>
+  <ul>
+    <li><b>You will have principles either way.</b> The paper's point: leaving them implicit in labels only hides them (<a class="lnk" href="../origin/why.html#principles-unavoidable">why</a>).</li>
+    <li><b>Say what wins.</b> Unranked principles sampled at random give no guidance when they conflict. Version 1 ranked four values and called the ranking holistic (<a class="lnk" href="../origin/version-1.html#order">core values</a>); version 2 dropped the list and kept one clear priority, being safe and trustworthy (<a class="lnk" href="../parts/frame.html#what-wins">what wins</a>).</li>
+    <li><b>Explain them.</b> Anthropic's stated reason for moving from a list to a document in January 2026 is that understood reasons generalize better than rules, and that narrow rules can shape a model's self-concept badly (<a class="lnk" href="../origin/version-1.html#rules">reasoning over rules</a>).</li>
+    <li><b>Keep hard rules few.</b> Version 1 reserved them for three conditions: catastrophic error costs, judgment not yet trustworthy, and manipulation resistance (<a class="lnk" href="../origin/version-1.html#rules">the test</a>). Version 2 puts it as cases where the stakes are high enough or the exceptions rare enough.</li>
+    <li><b>Price refusals.</b> Name the overcautious behaviors you do not want as explicitly as the harmful ones (<a class="lnk" href="../origin/version-1.html#overcaution">version 1's checklist</a>, <a class="lnk" href="../parts/declining.html#overcaution">version 2's shorter one</a>).</li>
+    <li><b>Define who is who.</b> Principals, non-principals and <span class="term" data-term="conversational-input">conversational inputs</span>, with trust levels, matter more as models act as agents.</li>
+  </ul>
+
+  <div class="callout">One caution applies to all three audiences: both documents describe intentions and methods, not guarantees. The paper says robustness to red-teaming is open; the constitution says training may not always work as intended. Test your own deployment.</div>
+
+  <section id="definitions">
+  <h2>Definitions</h2>
+  <div data-terms-list></div>
+  </section>
+
+  <h2 id="reading">Further reading, verified</h2>
+  <ul class="readings">
+    <li><a href="https://github.com/anthropics/ConstitutionalHarmlessnessPaper" target="_blank" rel="noopener">anthropics/ConstitutionalHarmlessnessPaper</a> &middot; prompts and principles from the paper.</li>
+    <li><a href="https://www.anthropic.com/legal/aup" target="_blank" rel="noopener">Anthropic Usage Policy</a> &middot; the outer bounds for what operators can unlock.</li>
+    <li><a href="https://www.anthropic.com/constitution" target="_blank" rel="noopener">Claude's constitution, version 2</a> &middot; the primary source for everything in the deploying section.</li>
+    <li><a href="https://idvorkin-ai-tools.github.io/agentic-privacy-field-map/guide/for-builders.html" target="_blank" rel="noopener">Agentic privacy, for builders</a> &middot; the sibling map's builder guide, on policy engines and trusted versus untrusted context.</li>
+  </ul>
+
+  <div class="callout">Next: <a class="lnk" href="glossary.html">Glossary</a> &middot; Back to <a class="lnk" href="../origin/index.html">where it came from</a>.</div>
+</main>
+<footer>Practical reading of <em>Constitutional AI: Harmlessness from AI Feedback</em> (Bai et al., 2022) and Claude's constitution (Anthropic, version 2, December 2026, with version 1, January 2026, where named; CC0 1.0). Not official Anthropic documentation; this page explains and links rather than copies.</footer>
+<script src="../origin/fig.js" defer></script>
+<script src="../nav.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<!-- Private comments mode, inert unless ?annotate=1 (see assets/annotate.js in idvorkin-ai-tools.github.io) -->
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>
